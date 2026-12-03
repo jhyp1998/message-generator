@@ -1,16 +1,19 @@
 import { greetings, inspirationalMessages, dailyTasks } from "./messages.js";
 
+// Generate a radnom index and returns that element from the array
 const randomMessage = (messageArray) => {
   const randomIndex = Math.floor(Math.random() * messageArray.length);
 
   return messageArray[randomIndex];
 };
 
+// Returns local hour (0-23)
 const timeOfDay = () => {
   const hour = new Date().getHours();
   return hour;
 };
 
+// Returns greeting array element based on local time
 const greeting = () => {
   if (timeOfDay() >= 5 && timeOfDay() < 12) {
     return greetings[0];
